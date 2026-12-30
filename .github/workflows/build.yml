@@ -1,0 +1,31 @@
+name: Build AETHER
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-2022
+            args: ""
+          - name: macOS
+            os: macos-15
+            args: -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Configure
+        run: cmake -B build ${{ matrix.args }}
+      - name: Build
+        run: cmake --build build --config Release --target Aether_VST3 --parallel 4
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AETHER-${{ matrix.name }}-VST3
+          path: build/Aether_artefacts/Release/VST3/
+          if-no-files-found: error
