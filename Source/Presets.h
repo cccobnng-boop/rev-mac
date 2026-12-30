@@ -1,0 +1,37 @@
+#pragma once
+// v: mode(0 Hall,1 Room,2 Plate,3 Atmos), space, density, motion, width, distance, character,
+//    shape, mix, predelay ms, rate Hz, depth, lowGain, midGain, highGain
+struct Preset { const char* cat; const char* name; float v[15]; };
+static const Preset presets[] = {
+ {"", "Default",                 {0,60,70,40,100,50,30,50,30,20,.30f,20, 0, 0, 0}},
+ {"Vocal","Lead Vocal Halo",     {0,45,70,25,140,15,45,60,20,45,.25f,15,-4,-1, 1}},
+ {"Vocal","Intimate Vocal",      {1,25,55,15,90,10,40,40,14,18,.20f,10,-3, 0, 0}},
+ {"Vocal","Pop Vocal Plate",     {2,40,75,20,120,20,65,45,22,35,.40f,15,-5, 0, 2}},
+ {"Vocal","Ballad Hall",         {0,70,75,30,130,30,40,55,26,55,.22f,20,-4,-1, 0}},
+ {"Vocal","Rap Tight Room",      {1,20,45,10,80,8,50,35,10,10,.20f,8,-6, 0, 0}},
+ {"Vocal","Rock Vocal",          {2,35,65,20,100,20,55,50,18,30,.35f,12,-4, 2, 0}},
+ {"Vocal","Backing Wide",        {0,55,80,45,185,45,50,80,32,25,.45f,30,-5,-2, 2}},
+ {"Vocal","Airy Vocal",          {2,55,80,35,160,25,85,65,22,60,.30f,20,-8,-2, 5}},
+ {"Vocal","Choir Cathedral",     {0,92,85,30,150,60,35,60,38,40,.15f,18,-2, 0,-1}},
+ {"Vocal","Speech Ambience",     {1,15,50,5,90,10,45,40,8,5,.20f,5,-8, 0,-2}},
+ {"Drums","Snare Plate",         {2,38,85,10,110,20,70,40,26,15,.30f,8,-5, 1, 2}},
+ {"Drums","Drum Room",           {1,35,70,8,120,25,55,70,20,4,.20f,6, 0,-2, 0}},
+ {"Drums","Big Drum Hall",       {0,72,80,15,140,35,45,65,22,20,.20f,10,-4,-2, 0}},
+ {"Drums","Percussion Space",    {1,45,55,20,170,30,65,90,22,12,.50f,15,-6, 0, 2}},
+ {"Drums","Gated Style Room",    {1,30,100,5,150,5,60,80,30,0,.20f,4,-2, 1, 0}},
+ {"Guitar","Acoustic Warmth",    {1,42,60,18,110,20,35,55,20,22,.25f,12,-4, 0, 0}},
+ {"Guitar","Clean Guitar Wide",  {0,55,65,50,170,30,60,60,28,35,.60f,35,-5, 0, 1}},
+ {"Guitar","Lead Guitar Sustain",{2,60,75,35,120,25,45,50,24,90,.35f,22,-4, 1,-2}},
+ {"Guitar","Surf Spring Style",  {2,30,40,55,70,20,60,30,32,8,1.4f,45,-8, 4,-3}},
+ {"Keys","Piano Concert",        {0,65,70,15,130,35,45,55,24,28,.18f,10,-3,-1, 0}},
+ {"Keys","Felt Piano Close",     {1,30,65,20,100,12,15,45,22,12,.22f,12, 0, 0,-5}},
+ {"Keys","E-Piano Shimmer",      {2,55,75,60,160,30,70,55,30,30,.80f,45,-4,-1, 2}},
+ {"Keys","Synth Pad Bloom",      {3,80,85,70,180,55,50,65,45,50,.20f,50,-4,-2, 1}},
+ {"Orchestral","String Hall",    {0,75,80,25,140,45,40,60,32,30,.20f,15,-2,-1, 0}},
+ {"Orchestral","Brass Chamber",  {1,55,70,12,110,35,30,55,22,20,.18f,8,-3,-2,-2}},
+ {"Orchestral","Woodwind Stage", {0,48,65,18,120,30,40,55,22,24,.22f,12,-3, 0,-1}},
+ {"Ambient","Endless Sky",       {3,100,90,65,190,70,55,70,55,80,.12f,55,-5,-2, 1}},
+ {"Ambient","Dark Cavern",       {3,90,60,40,150,80,5,75,45,70,.10f,35, 2,-3,-9}},
+ {"Ambient","Frozen Motion",     {3,85,95,95,200,45,65,80,50,25,1.1f,75,-7,-2, 2}},
+ {"Ambient","Distant Memory",    {3,70,75,50,100,100,10,40,60,40,.35f,40,-9, 1,-8}} };
+static const int numPresets = (int) (sizeof(presets) / sizeof(presets[0]));
